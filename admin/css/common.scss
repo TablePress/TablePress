@@ -37,18 +37,6 @@ body.wait * {
 	z-index: 10001; /* Ensure that the tab is always above the arrow of WP feature pointers. */
 }
 
-@property --angle {
-	syntax: "<angle>";
-	initial-value: 0deg;
-	inherits: false;
-}
-
-@keyframes rotate-gradient {
-	to {
-		--angle: 360deg;
-	}
-}
-
 #tablepress-page {
 	margin-block: 0;
 	margin-inline: -20px 0;
@@ -132,11 +120,12 @@ body.wait * {
 			border: 1px solid #ffffff;
 			border-radius: 3px;
 			align-items: center;
-			margin-inline: 12px;
+			margin: 10px 12px;
 			padding: 6px 12px;
 			font-size: 14px;
 			line-height: 1;
 			text-decoration: none;
+			white-space: nowrap;
 			display: inline-flex;
 			color: #ffffff;
 			background-color: #16a34a;
@@ -155,16 +144,6 @@ body.wait * {
 			&.renew {
 				background-color: #ff5100;
 				border-color: #ff5100;
-			}
-
-			&.promo {
-				padding: 0.5em 1em;
-				color: #ffffff;
-				background: #222222;
-				border-color: #ff5e30;
-				border-width: 2.5px;
-				border-radius: 6px;
-				font-weight: 600;
 			}
 		}
 	}
@@ -276,72 +255,6 @@ body.wait * {
 		}
 		&.notice-error {
 			background-color: #fcf0f0;
-		}
-		&.notice-milestone {
-			max-width: 1000px;
-			border-left-color: #ff5e30;
-			background-color: #222222;
-
-			body:has(&) .wp-pointer {
-				display: none !important;
-			}
-
-			.components-notice__content {
-				display: flex;
-				gap: 20px;
-				align-items: center;
-
-				@media screen and (max-width: 540px) {
-					flex-direction: column;
-
-					> div {
-						text-align: center;
-					}
-				}
-			}
-
-			img {
-				width: 200px;
-			}
-
-			p {
-				color: #ffffff;
-			}
-
-			a {
-				color: #dddddd;
-			}
-
-			div.promo-button-wrapper {
-				display: inline-block;
-				margin: 1em 0 2em;
-				padding: 2.5px;
-				border-radius: 6px;
-				background: #ff5e30;
-
-				@media not (prefers-reduced-motion) {
-					background: conic-gradient(from var(--angle), #ff5e30, #000000, #ff5e30);
-					animation: rotate-gradient 4s linear infinite;
-				}
-
-				> a {
-					display: inline-flex;
-					align-items: center;
-					background-color: #222222;
-					color: #ffffff;
-					border-radius: 5px;
-					border-width: 0;
-					font-size: 16px;
-					font-weight: bold;
-					padding: 0.6em 1em;
-					text-decoration: none;
-					gap: 8px;
-				}
-
-				&:hover > a > span:first-child {
-					text-decoration: underline;
-				}
-			}
 		}
 		.components-notice__content {
 			margin: 0;

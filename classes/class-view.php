@@ -401,7 +401,6 @@ abstract class TablePress_View {
 	 * @since 1.0.0
 	 */
 	protected function print_nav_tab_menu(): void {
-		$in_promo_period = ( strtotime( '2026-11-22' ) < strtotime( 'today' ) && strtotime( 'today' ) < strtotime( '2026-12-01' ) );
 		$name = __( 'TablePress', 'tablepress' );
 		$filename = 'admin/img/tablepress.svg';
 		?>
@@ -410,23 +409,13 @@ abstract class TablePress_View {
 				<img src="<?php echo plugins_url( $filename, TABLEPRESS__FILE__ ); ?>" alt="<?php esc_attr_e( 'TablePress plugin logo', 'tablepress' ); ?>">
 				<span class="screen-reader-text"><?php echo $name; ?></span>
 			</h1>
-			<?php if ( 'list' !== $this->action || ! $this->data['messages']['plugin_update'] || ! $in_promo_period ) : ?>
-				<?php if ( ! TABLEPRESS_IS_PLAYGROUND_PREVIEW ) : ?>
-					<div class="buttons">
-						<a href="<?php echo $in_promo_period ? 'https://tablepress.org/premium/?utm_source=plugin&utm_medium=header&utm_campaign=upgrade-message350&utm_content=button' : esc_url( tb_tp_fs()->pricing_url( WP_FS__PERIOD_ANNUALLY, false ) ); ?>" class="tablepress-button<?php echo $in_promo_period ? ' promo' : ''; ?>">
-							<span>
-								<?php
-								if ( $in_promo_period ) {
-									echo in_array( get_user_locale(), array( 'de_DE', 'de_AT', 'de_CH' ), true ) ? 'Premium: Spare zum Black Friday 25&#8239;%!' : 'Premium: 25% OFF for Black Friday!';
-								} else {
-									_e( 'Upgrade to Premium', 'tablepress' );
-								}
-								?>
-							</span>
-							<span class="dashicons dashicons-arrow-right-alt"></span>
-						</a>
-					</div>
-				<?php endif; ?>
+			<?php if ( ! TABLEPRESS_IS_PLAYGROUND_PREVIEW && tb_tp_fs()->is_free_plan() ) : ?>
+				<div class="buttons">
+					<a href="<?php echo esc_url( tb_tp_fs()->pricing_url( WP_FS__PERIOD_ANNUALLY, false ) ); ?>" class="tablepress-button">
+						<span><?php _e( 'Upgrade to Premium', 'tablepress' ); ?></span>
+						<span class="dashicons dashicons-arrow-right-alt"></span>
+					</a>
+				</div>
 			<?php endif; ?>
 		</div>
 		<nav id="tablepress-nav">

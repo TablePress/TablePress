@@ -4,6 +4,7 @@
 		'react-dom',
 		'react-jsx-runtime',
 		'wp-a11y',
+		'wp-compose',
 		'wp-dom-ready',
 		'wp-element',
 		'wp-hooks',
@@ -11,5 +12,5 @@
 		'wp-primitives',
 		'wp-warning'
 	),
-	'version' => 'c23620789aa33141c23f'
+	'version' => 'e69786f5d4af408ac943'
 );

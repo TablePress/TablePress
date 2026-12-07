@@ -252,9 +252,15 @@ div.dt-scroll-body {
 	/* Input and select fields. */
 	.dt-input {
 		display: inline;
-		padding: 5px;
+		padding-block: 5px;
 		width: auto;
 		font-size: inherit;
+	}
+	input.dt-input {
+		padding-inline: 5px;
+	}
+	select.dt-input {
+		padding-inline-start: 5px; /* No padding on the right side to avoid overlap with custom dropdown arrows that some themes use. */
 	}
 
 	/* Search and Length Change fields. */

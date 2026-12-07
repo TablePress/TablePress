@@ -624,6 +624,7 @@ class TablePress_Table_Model extends TablePress_Model {
 			'ce_clear_cache', // Cache Enabler.
 			'cachify_flush_cache', // Cachify.
 			'autoptimize_action_cachepurged', // Hyper Cache.
+			'litespeed_purge_all', // LiteSpeed Cache.
 		);
 		foreach ( $cache_flush_hooks as $cache_flush_hook ) {
 			do_action( $cache_flush_hook );
@@ -640,10 +641,6 @@ class TablePress_Table_Model extends TablePress_Model {
 		if ( isset( $GLOBALS['kinsta_cache'] ) && ! empty( $GLOBALS['kinsta_cache']->kinsta_cache_purge ) && is_callable( array( $GLOBALS['kinsta_cache']->kinsta_cache_purge, 'purge_complete_caches' ) ) ) {
 			$GLOBALS['kinsta_cache']->kinsta_cache_purge->purge_complete_caches(); // @phpstan-ignore method.nonObject
 		}
-		// LiteSpeed Cache.
-		if ( is_callable( array( 'LiteSpeed_Cache_Tags', 'add_purge_tag' ) ) ) {
-			LiteSpeed_Cache_Tags::add_purge_tag( '*' ); // @phpstan-ignore class.notFound
-		}
 		// Pagely.
 		if ( class_exists( 'PagelyCachePurge' ) ) {
 			$_pagely = new PagelyCachePurge();
@@ -657,6 +654,10 @@ class TablePress_Table_Model extends TablePress_Model {
 			if ( is_callable( array( $_pressidum, 'purgeAllCaches' ) ) ) {
 				$_pressidum->purgeAllCaches(); // @phpstan-ignore method.nonObject
 			}
+		}
+		// RunCache.
+		if ( is_callable( array( '\RunCache\Core\Purger', 'purge_all' ) ) ) {
+			\RunCache\Core\Purger::purge_all(); // @phpstan-ignore class.notFound
 		}
 		// Savvii.
 		if ( defined( '\Savvii\CacheFlusherPlugin::NAME_DOMAINFLUSH_NOW' ) ) {

@@ -5,7 +5,7 @@ Tags: table, spreadsheet, csv, excel, tables
 Requires at least: 6.7
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 3.5
+Stable tag: 3.5.1
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,6 +144,21 @@ Priority email support is also included. [Check out the details on the TablePres
 
 Changes in recent versions are shown below. For earlier changes, please see the [changelog history](https://tablepress.org/info/#changelog).
 
+= Version 3.5.1 (December 8, 2026) =
+
+* **Security fix**: A cross-site scripting (XSS) vulnerability has been addressed. Thanks to Santh and the Patchstack team for following responsible disclosure policies when reporting this issue!
+* Bugfix: The table import properly recognizes the table size again, preventing tables from becoming bigger than they actually are.
+* Bugfix: The table import correctly handles certain image files that are embedded in import files again.
+* Bugfix: A mismatch between the default and the expected data type of some Shortcode attributes has been fixed.
+* Bugfix: An overlap of a custom arrow icon with the dropdown content has been removed in the “Length Change” selection field.
+* Enhancement: The caches of the “LiteSpeed Cache” and “RunCache” plugins are now cleared when a table is modified.
+* Various code modernizations, removal of outdated legacy code, and optimizations for better performance.
+* Several minor bugs and inconsistencies have been fixed and improved!
+* Cleaned up and simplified code, for easier future maintenance, to follow WordPress Coding Standards, and to offer helpful inline documentation.
+* Several external code libraries and build tools have been updated to benefit from enhancements and bug fixes.
+* Full compatibility with PHP 8.6.
+* Full compatibility with WordPress 7.2.
+
 = Version 3.5 (November 19, 2026) =
 
 TablePress 3.5 is a feature, stability, maintenance, and compatibility update. Here are the highlights:
@@ -172,6 +187,9 @@ TablePress 3.5 is a feature, stability, maintenance, and compatibility update. H
 * Even more great features for you and your site’s visitors and priority email support are available with a Premium license plan of TablePress. [Go check them out!](https://tablepress.org/premium/?utm_source=wordpress.org&utm_medium=textlink&utm_content=readme)
 
 == Upgrade Notice ==
+
+= 3.5.1 =
+This update is a security, maintenance, and compatibility release. Updating is highly recommended!
 
 = 3.5 =
 This update is a feature, stability, maintenance, and compatibility release. Updating is highly recommended!

@@ -107,9 +107,21 @@ body[class*="branch-7-"] div#wp-link-wrap {
 	}
 }
 
-/* In the More Actions menu, move the Shortcode (the menu item description) to the right. */
-.tablepress-more-actions-menu .shifted-description > span:nth-child(2) {
-	grid-column: content-start / content-end;
+.tablepress-more-actions-menu {
+	/* In the More Actions menu, move the Shortcode (the menu item description) to the right. */
+	.shifted-description > span:nth-child(2) {
+		grid-column: content-start / content-end;
+	}
+
+	/* Color style for the "Delete Table" menu item, to work around a missing `isDestructive` prop in the WordPress Menu component. */
+	.menu-item-is-destructive {
+		color: #cc1818;
+
+		&[data-highlighted] {
+			color: var(--wpds-color-foreground-interactive-brand-strong-active, #ffffff); /* stylelint-disable-line plugin-wpds/no-token-fallback-values */
+			background-color: #cc1818;
+		}
+	}
 }
 
 /* Table name and ID display in header. */
@@ -359,6 +371,8 @@ body[class*="branch-7-"] div#wp-link-wrap {
 /* Fullscreen mode. */
 
 body.tablepress-fullscreen {
+	overflow: hidden !important; /* Prevent scrolling of the page behind the table editor and visible scrollbars e.g. in Firefox. */
+
 	.wp-pointer {
 		display: none !important;
 	}

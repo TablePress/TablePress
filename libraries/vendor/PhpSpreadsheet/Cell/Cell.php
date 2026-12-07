@@ -176,6 +176,8 @@ class Cell
 
 	/**
 				 * Get cell value.
+				 *
+				 * @psalm-taint-source input
 				 * @return mixed
 				 */
 				public function getValue()
@@ -183,6 +185,9 @@ class Cell
 		return $this->value;
 	}
 
+	/**
+	 * @psalm-taint-source input
+	 */
 	public function getValueString(): string
 	{
 		return StringHelper::convertToString($this->value, false);
@@ -190,6 +195,8 @@ class Cell
 
 	/**
 	 * Get cell value with formatting.
+	 *
+	 * @psalm-taint-source input
 	 */
 	public function getFormattedValue(): string
 	{
@@ -462,6 +469,8 @@ class Cell
 				 * @param bool $resetLog Whether the calculation engine logger should be reset or not
 				 *
 				 * @throws CalculationException
+				 *
+				 * @psalm-taint-source input
 				 * @return mixed
 				 */
 				public function getCalculatedValue(bool $resetLog = true)

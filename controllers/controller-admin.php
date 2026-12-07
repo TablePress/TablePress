@@ -96,10 +96,6 @@ class TablePress_Admin_Controller extends TablePress_Controller {
 		 */
 		$admin_menu_entry_name = apply_filters( 'tablepress_admin_menu_entry_name', 'TablePress' );
 
-		if ( TablePress::$model_options->get( 'message_plugin_update' ) && ( strtotime( '2026-11-22' ) < strtotime( 'today' ) && strtotime( 'today' ) < strtotime( '2026-12-01' ) ) && ! tb_tp_fs()->is_paying() ) {
-			$admin_menu_entry_name .= ' <span class="menu-counter" style="background:#ff5e30" aria-hidden="true">%</span>';
-		}
-
 		$this->init_view_actions();
 		$min_access_cap = $this->view_actions['list']['required_cap'];
 

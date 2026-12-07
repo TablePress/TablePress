@@ -61,6 +61,14 @@ class TablePress_Frontend_Controller extends TablePress_Controller {
 	protected array $datatables_datetime_formats = array();
 
 	/**
+	 * List of per-render nonces for rendered tables that use DataTables, keyed by HTML ID.
+	 *
+	 * @since 3.5.1
+	 * @var array<string, string>
+	 */
+	protected array $datatables_nonces = array();
+
+	/**
 	 * Initiates Frontend functionality.
 	 *
 	 * @since 1.0.0
@@ -378,6 +386,8 @@ class TablePress_Frontend_Controller extends TablePress_Controller {
 
 		// Storage for the DataTables language strings.
 		$datatables_language = array();
+		// Storage for per-render table nonces for active commands.
+		$datatables_nonces = array();
 		// Generate the specific JS commands, depending on chosen features on the "Edit" screen and the Shortcode parameters.
 		$commands = array();
 
@@ -388,7 +398,7 @@ class TablePress_Frontend_Controller extends TablePress_Controller {
 				$parameters = array();
 
 				// Settle dependencies/conflicts between certain features.
-				if ( false !== $js_options['datatables_scrolly'] ) { // datatables_scrolly can be a string, so that the explicit `false` check is needed.
+				if ( '' !== $js_options['datatables_scrolly'] && 'false' !== $js_options['datatables_scrolly'] ) { // The check for `'false'` is for backwards compatibility, as the parameter used to have a boolean default value, which is now converted to a string.
 					// Vertical scrolling and pagination don't work together.
 					$js_options['datatables_paginate'] = false;
 				}
@@ -512,8 +522,12 @@ class TablePress_Frontend_Controller extends TablePress_Controller {
 				if ( $js_options['datatables_scrollx'] ) {
 					$parameters['scrollX'] = 'scrollX:true';
 				}
-				if ( false !== $js_options['datatables_scrolly'] ) {
-					$parameters['scrollY'] = 'scrollY:"' . preg_replace( '#[^0-9a-z.%]#', '', $js_options['datatables_scrolly'] ) . '"';
+				if ( '' !== $js_options['datatables_scrolly'] && 'false' !== $js_options['datatables_scrolly'] ) { // The check for `'false'` is for backwards compatibility, as the parameter used to have a boolean default value, which is now converted to a string.
+					$datatables_scrolly = preg_replace( '#[^0-9a-z.%]#', '', $js_options['datatables_scrolly'] );
+					if ( ! is_numeric( $datatables_scrolly ) ) {
+						$datatables_scrolly = '"' . $datatables_scrolly . '"';
+					}
+					$parameters['scrollY'] = 'scrollY:' . $datatables_scrolly;
 					$parameters['scrollCollapse'] = 'scrollCollapse:true';
 				}
 				if ( '' !== $js_options['datatables_custom_commands'] ) {
@@ -562,9 +576,24 @@ class TablePress_Frontend_Controller extends TablePress_Controller {
 				$command = apply_filters( 'tablepress_datatables_command', $command, $html_id, $parameters, $table_id, $js_options, $name );
 				if ( ! empty( $command ) ) {
 					$commands[] = $command;
+					if ( isset( $this->datatables_nonces[ $html_id ] ) ) {
+						$datatables_nonces[ $html_id ] = $this->datatables_nonces[ $html_id ];
+					}
 				}
 			} // foreach table instance
 		} // foreach table ID
+
+		// Bind DataTables only to the exact table element rendered by TablePress (matching ID and nonce) and remove its `data-*` attributes beforehand.
+		if ( ! empty( $datatables_nonces ) ) {
+			$datatables_nonces_json = wp_json_encode( $datatables_nonces, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_FORCE_OBJECT );
+			$datatables_nonce_template = <<<'JS'
+				const DT_nonces=%1$s;
+				const DataTable=new Proxy(window.DataTable,{construct(target,args){const id=args[0].slice(1);if(Object.hasOwn(DT_nonces,id)){const table=document.querySelector(`#${id}[data-tp-nonce="${DT_nonces[id]}"]`);if(!table){return {};}Object.keys(table.dataset).forEach((key)=>{delete table.dataset[key];});args[0]=table;}return new target(...args);}});
+				JS;
+			$datatables_nonce_command = sprintf( $datatables_nonce_template, $datatables_nonces_json ) . "\n";
+		} else {
+			$datatables_nonce_command = '';
+		}
 
 		// DataTables language/translation handling.
 		$datatables_language_command = wp_json_encode( $datatables_language, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_FORCE_OBJECT );
@@ -597,7 +626,7 @@ class TablePress_Frontend_Controller extends TablePress_Controller {
 		 */
 		$datatables_datetime_command = apply_filters( 'tablepress_datatables_datetime_command', $datatables_datetime_command, $this->datatables_datetime_formats );
 
-		$datatables_pre_commands = $datatables_language_command . $datatables_datetime_command;
+		$datatables_pre_commands = $datatables_nonce_command . $datatables_language_command . $datatables_datetime_command;
 
 		$commands = implode( "\n", $commands );
 		/**
@@ -870,6 +899,19 @@ class TablePress_Frontend_Controller extends TablePress_Controller {
 			&& 0 < $render_options['table_head']
 			&& ! str_contains( $output, 'tbody-has-connected-cells' ) // The Render class adds this CSS class to the `<table>` element if the table has connected cells in the `<tbody>`.
 		) {
+			// Add a random per-render nonce attribute to the `<table>` element so that DataTables only binds to this exact element.
+			$html_id = (string) $render_options['html_id'];
+			$nonce = wp_generate_password( 8, false, false );
+			$html_processor = new WP_HTML_Tag_Processor( $output );
+			while ( $html_processor->next_tag( array( 'tag_name' => 'TABLE' ) ) ) {
+				if ( $html_id === $html_processor->get_attribute( 'id' ) ) {
+					$html_processor->set_attribute( 'data-tp-nonce', $nonce );
+					$this->datatables_nonces[ $html_id ] = $nonce;
+					$output = $html_processor->get_updated_html();
+					break;
+				}
+			}
+
 			// Get options for the DataTables JavaScript library from the table's render options.
 			$js_options = array();
 			foreach ( array(
@@ -902,7 +944,7 @@ class TablePress_Frontend_Controller extends TablePress_Controller {
 			 */
 			$js_options = apply_filters( 'tablepress_table_js_options', $js_options, $table_id, $render_options );
 
-			$this->shown_tables[ $table_id ]['instances'][ (string) $render_options['html_id'] ] = $js_options;
+			$this->shown_tables[ $table_id ]['instances'][ $html_id ] = $js_options;
 
 			// DataTables datetime format string handling.
 			if ( '' !== $render_options['datatables_datetime'] ) {

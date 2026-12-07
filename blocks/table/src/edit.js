@@ -89,7 +89,7 @@ const TableSelectControl = ( { tableId, setTableId, ...restProps } ) => {
 			label={ __( 'Table:', 'tablepress' ) }
 			placeholder={ __( 'Select table', 'tablepress' ) }
 			searchPlaceholder={ __( 'Search table', 'tablepress' ) }
-			value={ ( tableId && tp.tables.hasOwnProperty( tableId ) ) ? availableTables.find( ( item ) => item.value === tableId ) : null }
+			value={ ( tableId && Object.hasOwn( tp.tables, tableId ) ) ? availableTables.find( ( item ) => item.value === tableId ) : null }
 			items={ availableTables }
 			onValueChange={ ( { value: id } ) => setTableId( id ) }
 			autoHighlight={ true }
@@ -131,7 +131,7 @@ const TablePressTableEdit = ( { attributes, setAttributes } ) => {
 	const blockProps = useBlockProps();
 
 	let blockMarkup;
-	if ( attributes.id && tp.tables.hasOwnProperty( attributes.id ) ) {
+	if ( attributes.id && Object.hasOwn( tp.tables, attributes.id ) ) {
 		blockMarkup = (
 			<div { ...blockProps }>
 				{ tp.load_block_preview &&
@@ -155,7 +155,7 @@ const TablePressTableEdit = ( { attributes, setAttributes } ) => {
 		if ( 0 === availableTables.length ) {
 			instructions = __( 'There are no TablePress tables on this site yet.', 'tablepress' );
 		} else if ( attributes.id ) {
-			// Show an error message if a table could not be found (e.g. after a table was deleted). The tp.tables.hasOwnProperty( attributes.id ) check happens above.
+			// Show an error message if a table could not be found (e.g. after a table was deleted). The Object.hasOwn( tp.tables, attributes.id ) check happens above.
 			/* translators: %1$s: Table ID */
 			instructions = sprintf( __( 'There is a problem: The TablePress table with the ID “%1$s” could not be found.', 'tablepress' ), attributes.id );
 		}
@@ -241,7 +241,7 @@ const TablePressTableEdit = ( { attributes, setAttributes } ) => {
 					}
 				</PanelBody>
 			</InspectorControls>
-			{ attributes.id && tp.tables.hasOwnProperty( attributes.id ) &&
+			{ attributes.id && Object.hasOwn( tp.tables, attributes.id ) &&
 				<InspectorAdvancedControls>
 					<InputControl
 						label={ __( 'Configuration parameters:', 'tablepress' ) }

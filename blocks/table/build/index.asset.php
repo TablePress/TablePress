@@ -6,6 +6,7 @@
 		'wp-block-editor',
 		'wp-blocks',
 		'wp-components',
+		'wp-compose',
 		'wp-element',
 		'wp-i18n',
 		'wp-primitives',
@@ -13,5 +14,5 @@
 		'wp-shortcode',
 		'wp-warning'
 	),
-	'version' => '5c0625c19b54d5575d12'
+	'version' => '262895ac2c169f1837c5'
 );

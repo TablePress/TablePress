@@ -344,9 +344,9 @@ const HeaderBar = ( { features } ) => {
 									<>
 										<Menu.Separator />
 										<Menu.Item
-											prefix={ <Menu.PrefixIcon icon={ trash } style={ { color: '#cc1818' } } /> }
+											prefix={ <Menu.PrefixIcon icon={ trash } /> }
 											onClick={ () => setConfirmDeleteModalIsOpen( true ) }
-											style={ { color: '#cc1818' } }
+											className="menu-item-is-destructive"
 										>
 											<Menu.ItemLabel>
 												{ __( 'Delete table', 'tablepress' ) }

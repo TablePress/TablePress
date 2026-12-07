@@ -30,6 +30,7 @@ export default defineConfig( [
 			"no-useless-return": "off",
 			"prettier/prettier": "off",
 			"@wordpress/i18n-hyphenated-range": "off",
+			"@wordpress/i18n-plural-placeholder": "off",
 			"@wordpress/i18n-translator-comments": "off",
 			"jsdoc/check-tag-names": "off",
 			"jsdoc/empty-tags": "off",

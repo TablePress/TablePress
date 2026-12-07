@@ -276,7 +276,6 @@ class TablePress_Edit_View extends TablePress_View {
 		echo '<div id="tablepress-table-information-section"></div>';
 
 		if ( ! TABLEPRESS_IS_PLAYGROUND_PREVIEW && tb_tp_fs()->is_free_plan() ) :
-			$in_promo_period = ( strtotime( '2026-11-22' ) < strtotime( 'today' ) && strtotime( 'today' ) < strtotime( '2026-12-01' ) );
 			?>
 			<div class="postbox premium-features">
 				<div>
@@ -298,16 +297,8 @@ class TablePress_Edit_View extends TablePress_View {
 						</div>
 					</div>
 					<div class="buttons">
-						<a href="https://tablepress.org/premium/?utm_source=plugin&utm_medium=textlink&utm_content=edit-screen<?php echo $in_promo_period ? '&utm_campaign=bfcm26' : ''; ?>" class="tablepress-button<?php echo $in_promo_period ? ' promo' : ''; ?>">
-							<span>
-								<?php
-								if ( $in_promo_period ) {
-									echo in_array( get_user_locale(), array( 'de_DE', 'de_AT', 'de_CH' ), true ) ? 'Premium: Spare zum Black Friday 25&#8239;%!' : 'Premium: 25% OFF for Black Friday!';
-								} else {
-									_e( 'Compare the TablePress premium versions', 'tablepress' );
-								}
-								?>
-							</span>
+						<a href="https://tablepress.org/premium/?utm_source=plugin&utm_medium=textlink&utm_content=edit-screen" class="tablepress-button">
+							<span><?php _e( 'Compare the TablePress premium versions', 'tablepress' ); ?></span>
 							<span class="dashicons dashicons-arrow-right-alt"></span>
 						</a>
 					</div>

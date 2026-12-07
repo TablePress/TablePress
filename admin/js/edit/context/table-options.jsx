@@ -34,7 +34,7 @@ const tableOptionsReducer = ( state, patch ) => {
 	tp.table.options = { ...tp.table.options, ...nextPatch };
 
 	// Redraw the table when certain options are changed.
-	if ( nextPatch.hasOwnProperty( 'table_head' ) || nextPatch.hasOwnProperty( 'table_foot' ) ) {
+	if ( Object.hasOwn( nextPatch, 'table_head' ) || Object.hasOwn( nextPatch, 'table_foot' ) ) {
 		tp.editor.updateTable();
 	}
 

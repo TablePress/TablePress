@@ -639,7 +639,8 @@ class TablePress_Render {
 
 		// Legacy support for attributes that are not encouraged in HTML5.
 		foreach ( array( 'cellspacing', 'cellpadding', 'border' ) as $attribute ) {
-			if ( false !== $this->render_options[ $attribute ] ) {
+			// The check for `'false'` is for backwards compatibility, as the parameters used to have boolean default values, which are now converted to strings.
+			if ( '' !== $this->render_options[ $attribute ] && 'false' !== $this->render_options[ $attribute ] ) {
 				$table_attributes[ $attribute ] = (string) absint( $this->render_options[ $attribute ] );
 			}
 		}
@@ -919,10 +920,10 @@ class TablePress_Render {
 		return array(
 			'alternating_row_colors'      => null,
 			'block_preview'               => false,
-			'border'                      => false,
+			'border'                      => '',
 			'cache_table_output'          => true,
-			'cellpadding'                 => false,
-			'cellspacing'                 => false,
+			'cellpadding'                 => '',
+			'cellspacing'                 => '',
 			'column_widths'               => '',
 			'convert_line_breaks'         => true,
 			'datatables_custom_commands'  => null,
@@ -934,7 +935,7 @@ class TablePress_Render {
 			'datatables_paginate'         => null,
 			'datatables_paginate_entries' => null,
 			'datatables_scrollx'          => null,
-			'datatables_scrolly'          => false,
+			'datatables_scrolly'          => '',
 			'datatables_sort'             => null,
 			'evaluate_formulas'           => true,
 			'extra_css_classes'           => null,
