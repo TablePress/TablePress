@@ -117,6 +117,9 @@ if ( function_exists( 'tb_tp_fs' ) ) {
 		define( 'TABLEPRESS_JSON_OPTIONS', JSON_UNESCAPED_SLASHES );
 	}
 
+	// Declare that TablePress does not set cookies or collect visitor data.
+	add_filter( 'wp_consent_api_registered_' . TABLEPRESS_BASENAME, '__return_true' );
+
 	/*
 	 * Check if the site environment fulfills the minimum requirements.
 	 */
